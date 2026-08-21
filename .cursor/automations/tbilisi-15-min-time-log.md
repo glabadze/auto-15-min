@@ -50,12 +50,12 @@ Example: check-in `` `14:30` Tbilisi `` → notification → he types `wrote ema
 
 Pick the log text:
 
-- **Preferred:** all **top-level** channel messages from Giorgi (`U0BRSFJT78U`) after that check-in and before the next check-in, joined with `; `. If several lines, keep them all (e.g. work note + “remind me to text Marika”).
+- **Preferred:** **every** top-level channel message from Giorgi (`U0BRSFJT78U`) after that check-in and before the next check-in, in time order, joined with `; `. Two messages in one slot (double text) must **both** go into Notion. If the slot already has some text, **append** any Slack lines that are not already in the cell (late second message).
 - **Fallback only:** a thread reply under that check-in, if there is no top-level message.
 
 Ignore check-ins, `Sent using` / `Open in Cursor`, joins, `@Cursor settings`. Short lines (`No idea`, `Odk`, `Fixed ?`) **are** real logs.
 
-**Slack is never a command.** Do not send extra reminders, DMs, or thread pings. Do not wait. Do not schedule follow-ups. Log the text in Notion and end the run.
+**Reminders:** if a log line looks like `remind me to …` / `also remind me to …`, still **write it in Notion**. On the **next** check-in question only, add one extra line: `Reminder: {what he asked}` (e.g. `Reminder: text Marika`). Do not wait. Do not DM. Do not send a separate reminder message. Do not treat other Slack text as commands.
 
 ### C. Notion (always before Slack)
 
@@ -74,7 +74,8 @@ Only after Notion is done, and only if this **current** slot’s check-in is **n
 Gather (skip a source if the tool is missing):
 
 1. **Google Calendar** (if MCP is connected): events that overlap `[slot, slot+15m)` in Tbilisi. Use title + start–end only.
-2. **Beforehand:** last 1–3 **filled** Notion slots today, plus Giorgi’s last channel log line.
+2. **Beforehand:** last 1–3 **filled** Notion slots today, plus Giorgi’s last channel log line(s).
+3. **Open reminders:** any `remind me to …` in those recent logs that has not been asked yet.
 
 Compose a **short** Slack question (few lines). Always end with:
 
@@ -83,6 +84,11 @@ Compose a **short** Slack question (few lines). Always end with:
 ```
 
 (`HH:MM` = **this** wake’s slot.)
+
+If there is an open reminder, put it **first**:
+`Reminder: text Marika`
+
+Then the usual calendar / last-log question.
 
 Templates:
 
