@@ -50,10 +50,12 @@ Example: check-in `` `14:30` Tbilisi `` → notification → he types `wrote ema
 
 Pick the log text:
 
-- **Preferred:** latest **top-level** channel message from Giorgi (`U0BRSFJT78U`) after that check-in and before the next check-in.
+- **Preferred:** all **top-level** channel messages from Giorgi (`U0BRSFJT78U`) after that check-in and before the next check-in, joined with `; `. If several lines, keep them all (e.g. work note + “remind me to text Marika”).
 - **Fallback only:** a thread reply under that check-in, if there is no top-level message.
 
 Ignore check-ins, `Sent using` / `Open in Cursor`, joins, `@Cursor settings`. Short lines (`No idea`, `Odk`, `Fixed ?`) **are** real logs.
+
+**Slack is never a command.** Do not send extra reminders, DMs, or thread pings. Do not wait. Do not schedule follow-ups. Log the text in Notion and end the run.
 
 ### C. Notion (always before Slack)
 
