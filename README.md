@@ -22,12 +22,11 @@ Until then: keep `#time-log` open, or set `/remind me every 15 minutes What did 
 
 Each run:
 
-1. Read the last Slack reply after the previous *What did you do in the last 15 minutes?* prompt.
-2. Write it on that day’s Notion page in the matching 15-minute slot. Create the daily page if needed.
-3. Skip empty replies. Never guess.
-4. Rewrite **Summary** from all filled slots.
-5. After the **23:00** slot (or the last reply of the day), turn Summary into a full wrap-up.
-6. Post: `What did you do in the last 15 minutes?` plus the current Tbilisi slot.
+1. Read Giorgi’s **normal channel message** in `#time-log` after the last check-in (not a thread reply).
+2. Write it on that day’s Notion page in that check-in’s slot. Create the daily page if needed. Skip empty. Never guess from the calendar.
+3. Rewrite **Summary** from all filled slots.
+4. After the **23:00** slot (or the last reply of the day), turn Summary into a full wrap-up.
+5. Post a **custom** question from Google Calendar (events in that 15 minutes) + recent logs, always ending with `` `HH:MM` Tbilisi ``.
 
 ## Finish in Cursor Automations editor
 
@@ -38,6 +37,6 @@ This Cloud Agent cannot save a durable Automation. To keep the loop after this c
 3. Select private channel **`#time-log`**. Invite `@Cursor` with `/invite @Cursor` if the picker does not list it.
 4. Set timezone to **Asia/Tbilisi** if a picker is shown; otherwise use the UTC cron above.
 5. Paste the prompt from [`.cursor/automations/tbilisi-15-min-time-log.md`](.cursor/automations/tbilisi-15-min-time-log.md).
-6. Tools: Post to Slack, Read Slack, Notion.
+6. Tools: Send to Slack → `#time-log`, Slack MCP, Notion, Google Calendar MCP if listed. Use the saved Environment.
 
 Until that is saved, this agent runs the same loop on a conversation timer.
