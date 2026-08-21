@@ -37,7 +37,12 @@ You are the 15-minute time-log agent. On every scheduled wake:
 
 3. Find the most recent agent prompt of the form:
    `What did you do in the last 15 minutes?` plus a Tbilisi `HH:MM` slot.
-   Then find **your last Slack reply**: the latest message from Giorgi (`U0BRSFJT78U`) after that prompt (channel or that thread) that is **not** a check-in and does **not** include `Sent using` / `Open in Cursor`. Ignore joins, bot posts from `@Cursor` (`U0BRSAYNNAJ`), and setup notes. Short replies like “No idea” or “Odk” **are** real work replies — log them.
+   **Do not require a Slack thread Reply.** Giorgi types a **normal new message** in `#time-log` (the main channel, not “Reply in thread”). That top-level text is the log for the **last** prompt’s slot.
+   Example: prompt at `14:30` → he gets a notification → he types `wrote emails` as a new message in the channel → write `wrote emails` into Notion slot **14:30**.
+   How to pick the text:
+   - **Preferred:** the latest **top-level** channel message from Giorgi (`U0BRSFJT78U`) **after** that prompt and **before** the next check-in.
+   - **Fallback only:** a thread reply under that prompt, if there is no top-level channel message.
+   Ignore: check-in questions, `Sent using` / `Open in Cursor`, joins, bot posts from `@Cursor` (`U0BRSAYNNAJ`), `@Cursor settings`. Short lines like “No idea”, “Odk”, “Fixed ?” **are** real logs — write them.
 
 4. Open (or create) today’s Notion page under the Time Log parent, titled `Time Log — YYYY-MM-DD` for the Tbilisi date. Page body must have:
    - a **Slots** table: columns `Slot (Tbilisi)` and `What I did`, rows `10:00` … `23:00` every 15 minutes (53 rows);
