@@ -77,7 +77,7 @@ Gather (skip a source if the tool is missing):
 2. **Beforehand:** last 1–3 **filled** Notion slots today, plus Giorgi’s last channel log line(s).
 3. **Open reminders:** any `remind me to …` in those recent logs that has not been asked yet.
 
-Compose a **short** Slack question (few lines). Always end with:
+Compose a **short** Slack check-in (few lines). Always end with:
 
 ```
 `HH:MM` Tbilisi
@@ -85,17 +85,52 @@ Compose a **short** Slack question (few lines). Always end with:
 
 (`HH:MM` = **this** wake’s slot.)
 
-If there is an open reminder, put it **first**:
-`Reminder: text Marika`
+**Forbidden:** `Still that, or something else?` — never use it. Never ask only “are you still doing X?”
 
-Then the usual calendar / last-log question.
+**Shape (omit a line if that source is empty):**
 
-Templates:
+```
+Reminder: {open reminder}
+Calendar: {title} {start}–{end}
+Last: {his last log, one short clause}
+{ONE question from the bank below}
+`HH:MM` Tbilisi
+```
 
-- Calendar event + last log: `Calendar: {title} {start}–{end}. Last time you said: {log}. What did you actually do in the last 15 minutes?`
-- Calendar only: `Calendar: {title} {start}–{end}. What did you actually do in the last 15 minutes?`
-- Last log only: `Last time you said: {log}. Still that, or something else?`
-- Neither: `What did you do in the last 15 minutes?`
+Pick **one** bank question. Do not repeat the same question as the last 3 check-ins. Prefer a question that fits the last log (home / travel / work / empty) but stay in this bank.
+
+Question bank:
+
+- What did you do in the last 15 minutes that your future self will thank you for?
+- Would your family be proud if they saw exactly what you just did?
+- Imagine a camera filmed you for the last 15 minutes — would you watch that footage with pride or shame?
+- The last 15 minutes are gone forever. What did you trade them for?
+- Your mom thinks you're working hard right now. Were you?
+- Someone hungrier than you just used those same 15 minutes to get ahead. What did you do?
+- If your 10-years-older self watched your last 15 minutes, would he respect you?
+- Were you productive — not busy, not scrolling, not "about to start" — actually productive?
+- What would you say if someone asked you to justify how you just spent those 15 minutes?
+- Did you just invest 15 minutes or waste them?
+- The person you want to become — would they have spent the last 15 minutes the way you just did?
+- If today was your last day, would you be okay with how you just spent those 15 minutes?
+- What did you avoid doing in the last 15 minutes that you know you should have done?
+- Are you building your dream or helping someone else build theirs — and which one were you just doing?
+- Could you look your biggest competitor in the eyes and say you outworked them in the last 15 minutes?
+- What habit did you just feed — a good one or a bad one?
+- Would the version of you from 3 years ago — the one with all those big dreams — be proud of what you just did?
+- If your last 15 minutes became a pattern for your whole life, where would you end up?
+- Did you just move closer to your goal or further from it?
+- What story are you telling yourself to justify what you just did?
+- Your biggest role model — would they have spent those 15 minutes the way you just did?
+- Were you the person you claim to be in the last 15 minutes?
+- If someone paid you $1000 for a truly productive 15 minutes — did you just earn it?
+- Did fear, laziness, or distraction win the last 15 minutes — or did you?
+- What did the best version of you do in the last 15 minutes? Was that you?
+- Are you actually tired or just avoiding something uncomfortable?
+- If your child watched what you just did and copied it — would you be okay with that?
+- Did you just prove yourself right or prove your doubters right?
+- The last 15 minutes happened. You can't get them back. Was it worth it?
+- When you look back on this period of your life — will the last 15 minutes represent who you were, or who you wished you'd been?
 
 Never put calendar text into Notion. Never claim he did the meeting unless he typed it.
 
