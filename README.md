@@ -6,9 +6,14 @@ Cursor Automations for Giorgi (Tbilisi). Specs live in `.cursor/automations/`.
 
 ## News-to-Social
 
-Weekday scrape → brand rewrite → **ready-to-review** LinkedIn/X draft. The agent does not publish.
+Every **2 hours** (08:00–22:00 Tbilisi) scrape → brand rewrite → **ready-to-review** LinkedIn/X draft. The agent does not publish.
 
-- **When:** 09:00 Tbilisi, Monday–Friday (UTC cron `0 5 * * 1-5`)
+Mix of the last 10 posts:
+
+- **60% Georgian** — business, company, or the most important national story
+- **40% global** — only if it affects Georgian markets (GEL, energy, neighbors, Middle Corridor, EU/IFIs, listed Georgian names)
+
+- **When:** `0 8-22/2 * * *` in Asia/Tbilisi, or UTC `0 4-18/2 * * *`
 - **Slack (private):** `#social-drafts` (`C0BSSLHK872`)
 - **Notion:** [News-to-Social](https://app.notion.com/p/3c358e8f48088104800dd63f41f9be02) — database [Social Drafts](https://app.notion.com/p/e82698247dc146e7bcd1c3c16cf4b3b5)
 - **Brand:** [brand/guidelines.md](brand/guidelines.md)
@@ -17,10 +22,10 @@ Weekday scrape → brand rewrite → **ready-to-review** LinkedIn/X draft. The a
 
 Each run:
 
-1. Skip if a draft for today's Tbilisi date already exists.
-2. Scrape industry URLs (Firecrawl if connected; otherwise search + fetch).
-3. Pass the chosen story through brand guidelines.
-4. Write one Notion row (`Ready for review`) **before** Slack.
+1. Skip if this 2-hour slot already has a draft.
+2. Pick Beat so the last 10 stay near 60/40.
+3. Scrape that beat (Firecrawl if connected; otherwise search + fetch).
+4. Write one Notion row (`Ready for review`, Beat + Slot) **before** Slack.
 5. Post the paste-ready copy to `#social-drafts`. Reply `approve`, `edit: …`, `skip`, or `posted`.
 
 ## Create a new automation (do not edit an existing one)

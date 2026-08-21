@@ -1,39 +1,95 @@
 # Industry feeds
 
-The News-to-Social agent scrapes these first. Add or remove URLs in this file; do not hide sources only in the dashboard prompt.
+The News-to-Social agent scrapes these first. Mix is **60% Georgian** / **40% global that affects Georgian markets** — see `.cursor/automations/news-to-social.md`.
 
-Prefer stories from the last 48 hours. Use Firecrawl search/scrape when available; otherwise fetch the listing page and open 2–4 article URLs.
+Prefer stories from the last 24 hours (48 if the beat is thin). Use Firecrawl search/scrape when available; otherwise fetch the listing page and open 2–4 article URLs.
 
-## Primary (always try)
+## 60% — Georgian (`Beat`: Georgian)
+
+Business and company news first. “Most important” national news only if it moves markets, policy, or country risk.
+
+### Business / economy (always try)
 
 | Source | URL | What to take |
 | --- | --- | --- |
-| Cursor changelog | https://cursor.com/changelog | Ship notes for cloud agents, automations, MCP |
-| Cursor blog | https://cursor.com/blog | Longer product essays |
-| Anthropic news / research | https://www.anthropic.com/news | Research and product, not hiring pages |
-| Anthropic research | https://www.anthropic.com/research | Papers with an operator lesson |
-| OpenAI blog | https://openai.com/blog | Product and research posts |
-| OpenAI news | https://openai.com/news | Same |
+| Business Media Georgia (BM.ge) | https://bm.ge | Economy, companies, lari |
+| BM.ge English | https://bm.ge/en | Same, English pages |
+| GBC | https://www.gbc.ge | Business TV / site |
+| Forbes Georgia | https://forbes.ge | Company and wealth |
+| Commersant Georgia | https://commersant.ge | Business daily |
+| NBG | https://nbg.gov.ge | Rates, reserves, regulation |
+| NBG English media | https://nbg.gov.ge/en/media/news | Same |
+| Geostat | https://www.geostat.ge | Official stats |
+| Ministry of Finance | https://www.mof.ge | Budget, debt |
+| Galt & Taggart | https://galtandtaggart.com | Research notes |
+| TBC Capital | https://tbccapital.ge | Research / deals |
+| Agenda.ge | https://agenda.ge | English wire, economy tag |
 
-## Industry press (second pass)
+### Companies (listed and large private)
+
+Look for: TBC Bank, Bank of Georgia, Georgia Capital, Silk Bank / Silknet, Magticom, Georgian Railway, Poti / Batumi ports, Anaklia, EPSO-G / GSE, Wissol, Socar Georgia, Tegeta, Nikora, Adjara Group, listed bond issuers.
+
+Primary pages: company IR (TBC, BOG, CGEO), NBG bank news, BM.ge company section.
+
+### Most important (only if business desk is thin)
 
 | Source | URL | Notes |
 | --- | --- | --- |
-| TechCrunch AI | https://techcrunch.com/category/artificial-intelligence/ | Skip fundraising-only |
-| The Verge AI | https://www.theverge.com/ai-artificial-intelligence | Prefer reported pieces |
-| Ars Technica | https://arstechnica.com/information-technology/ | Good for skepticism |
-| Wired AI | https://www.wired.com/tag/artificial-intelligence/ | Skip lifestyle |
+| Civil.ge | https://civil.ge | Politics with market impact |
+| Radio Tavisupleba | https://www.radiotavisupleba.ge | Major national |
+| Netgazeti | https://netgazeti.ge | Same |
+| Interpressnews | https://www.interpressnews.ge | Wire |
+| 1TV | https://1tv.ge | Public broadcaster |
+| OC Media | https://oc-media.org | Caucasus context |
+| JAMnews | https://jam-news.net | Same |
 
-## Discovery queries (Firecrawl search or web search)
+Skip crime blotter, celebrity, and sports unless a club/company is the story.
 
-Run two or three, not twenty:
+### Georgian discovery queries
 
-- `AI agents automation news`
-- `Cursor cloud agents changelog`
-- `Anthropic OpenAI Claude GPT agents research`
+- `საქართველო ბიზნესი ლარი ეროვნული ბანკი`
+- `Georgia business news lari NBG Tbilisi`
+- `TBC Bank of Georgia Silknet Poti Batumi`
 
-## Hard skips
+## 40% — Global → Georgia (`Beat`: Global → Georgia)
+
+The article may be foreign. The **take** must be how it hits Georgia.
+
+### Transmission checklist (need at least one)
+
+- **FX / rates:** Fed, ECB, USD, EUR, TRY → GEL, dollarization, NBG
+- **Energy:** Brent, gas, Azerbaijan TAP/TANAP/BTC, electricity imports
+- **Trade / logistics:** Middle Corridor, Poti, Batumi, Baku–Tbilisi–Kars, Anaklia, Red Sea / Hormuz reroutes
+- **Neighbors:** Turkey, Azerbaijan, Armenia, Russia, Ukraine, Black Sea security
+- **EU / IFIs:** candidate status, funds, CBAM, IMF, EBRD, ADB, World Bank Georgia
+- **Exports:** wine, ferroalloys, copper, used-car re-export, tourism source markets
+- **Regional capital:** London-listed Georgian names (TBCG, CGEO, BGEO) reacting to global risk
+
+### Global sources (filter through the checklist)
+
+| Source | URL | Keep only if… |
+| --- | --- | --- |
+| Reuters | https://www.reuters.com | Macro, oil, FX, Caucasus |
+| Bloomberg (open pages) | https://www.bloomberg.com | Same |
+| FT | https://www.ft.com | EU, EM, banks |
+| Eurasianet | https://eurasianet.org | Caucasus / Central Asia |
+| Carnegie Russia/Eurasia | https://carnegieendowment.org | Regional strategy |
+| Ports Europe | https://www.portseurope.com | Corridor / ports |
+| ECB / Fed newsrooms | https://www.ecb.europa.eu / https://www.federalreserve.gov | Rate decisions |
+| IEA / oil wires | https://www.iea.org | Energy prices |
+
+Do **not** scrape Cursor / OpenAI / Anthropic / US tech launch blogs unless the story changes Georgian regulation, hiring, or a named Georgian company’s product. That is not this beat.
+
+### Global → Georgia discovery queries
+
+- `Georgia lari oil price OR Fed OR ECB`
+- `Middle Corridor Poti Batumi freight`
+- `Turkey Azerbaijan Georgia trade energy`
+- `EU Georgia candidate funds CBAM`
+
+## Hard skips (both beats)
 
 - Sites that only rewrite other outlets with no extra reporting
-- Affiliate roundups ("best AI tools 2026")
-- Crypto / gambling / medical-miracle posts even if they mention AI
+- Affiliate roundups
+- Crypto / gambling / medical-miracle posts
+- Global AI hype with no Georgia-market sentence
