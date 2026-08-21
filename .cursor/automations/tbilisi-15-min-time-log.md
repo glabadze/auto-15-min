@@ -2,6 +2,8 @@
 
 Copy this into a Cursor Automation (or keep it as this Cloud Agent’s timer prompt).
 
+**Notifications:** a Cloud Agent posts as *you*, so Slack will not ping. Save this as a Cursor Automation and `/invite @Cursor` into `#time-log` so the Cursor bot posts instead.
+
 ## Trigger
 
 Every 15 minutes, 10:00–23:00 Tbilisi (Asia/Tbilisi, UTC+4).
