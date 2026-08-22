@@ -18,12 +18,12 @@ Until then: keep `#time-log` open, or set `/remind me every 15 minutes What did 
 
 - **When:** every 15 minutes, **10:00–23:00 Tbilisi** (UTC+4; Georgia has no DST). UTC cron: `0,15,30,45 6-19 * * *` (skip 19:15/19:30/19:45 UTC).
 - **Slack (private):** `#time-log` (`C0BR7VC113R`)
-- **Notion:** [Time Log](https://app.notion.com/p/3c258e8f48088166bafbd5747efcbc84) — one child page per day
+- **Notion hub:** [Time Log](https://app.notion.com/p/3c258e8f48088166bafbd5747efcbc84) — the slot table is on the **daily child page**, not the hub.
 
 Each run:
 
-1. Read Giorgi’s **normal channel message** in `#time-log` after the last check-in (not a thread reply).
-2. Write it on that day’s Notion page in that check-in’s slot. Create the daily page if needed. Skip empty. Never guess from the calendar.
+1. Read Giorgi’s **normal channel message** in `#time-log` after the last check-in (not a thread reply). Catch up **all** unreplied slots, not only the latest.
+2. Write it on that day’s Notion child page in that check-in’s slot (`update_content` one table row, then re-fetch). Create the daily page if needed. Skip empty. Never guess from the calendar. Do not post Slack until the cell is visible in Notion.
 3. Rewrite **Summary** from all filled slots.
 4. After the **23:00** slot (or the last reply of the day), turn Summary into a full wrap-up.
 5. Post a **custom** question from Google Calendar (events in that 15 minutes) + recent logs, always ending with `` `HH:MM` Tbilisi ``.
