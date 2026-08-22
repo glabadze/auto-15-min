@@ -16,15 +16,15 @@ Keep the 5-story mix. Cut spend by making each run short:
 4. Turn **off Open Pull Request**. This job must not open PRs.
 5. Leave Memories on. Do not add extra MCPs.
 
-Per run the prompt now caps: 16 tool calls, 2 searches, 5 article fetches, no subagents, short LinkedIn (50–90 words). Skip-checks must not scrape.
+Per run the prompt now caps: 14 tool calls, 2 searches, 5 article fetches, no subagents, briefs only (no LinkedIn/X, no approve/edit loop). Skip-checks must not scrape.
 
 If it is still too expensive, drop the cron to four slots (`0 8,12,16,20 * * *` Tbilisi, or UTC `0 4,8,12,16 * * *`) instead of every two hours.
 
-This long builder chat also consumes tokens. Use Slack `approve` / `edit` / `skip` on drafts; do not keep a cloud agent open to babysit the automation.
+This long builder chat also consumes tokens. Read the Slack/Notion briefing; do not keep a cloud agent open to babysit the pipeline.
 
 ## News-to-Social
 
-Every **2 hours** (08:00–22:00 Tbilisi) scrape → **5 stories to inform you** → Notion page + Slack digest. The agent does not publish.
+Every **2 hours** (08:00–22:00 Tbilisi) scrape → **5 stories to inform you** → Notion page + Slack digest. Info only. No social drafts, no approve/edit loop, no publishing.
 
 Each run (60/40 of five):
 
@@ -41,15 +41,15 @@ Each run (60/40 of five):
 Each run:
 
 1. Skip if this 2-hour slot already has a briefing.
-2. Scrape a pool; pick **3 Georgian + 2 Global → Georgia**.
-3. Write **one** Notion page with all 5 (briefs + LinkedIn/X) **before** Slack.
-4. Post a 5-item digest to `#social-drafts`. Reply `approve`, `edit: …`, `skip`, or `posted`.
+2. Pick **3 Georgian + 2 Global → Georgia**.
+3. Write **one** Notion page with all 5 briefs **before** Slack.
+4. Post a 5-item digest to `#social-drafts`. That is the whole job.
 
 After changing the prompt in git, **re-paste** [`.cursor/automations/news-to-social.md`](.cursor/automations/news-to-social.md) into the live automation Agent Instructions, set a cheaper model, and Save. The dashboard does not auto-update from GitHub.
 
 ## Step by step: Slack + Notion on every run
 
-Each run **writes Notion first**, then posts the same draft to Slack. Both destinations already exist:
+Each run **writes Notion first**, then posts the same briefing to Slack. Both destinations already exist:
 
 - Slack: private `#social-drafts` (`C0BSSLHK872`)
 - Notion: [News-to-Social](https://app.notion.com/p/3c358e8f48088104800dd63f41f9be02) → [Social Drafts](https://app.notion.com/p/e82698247dc146e7bcd1c3c16cf4b3b5)
@@ -84,7 +84,7 @@ Fewer tools means fewer tokens spent reading schemas.
 | Tool | Setting |
 | --- | --- |
 | **Send to Slack** | Channel **`#social-drafts`** (not `#time-log`) |
-| **Slack** (read) | Needed so it can see private `#social-drafts` and your `approve` / `skip` replies |
+| **Slack** (read) | Needed so it can skip-check private `#social-drafts` |
 | **Notion** | Needed so it can create the Social Drafts row |
 | Memories | On (mix + dedupe) |
 | Open Pull Request | **Off** |
@@ -97,9 +97,8 @@ If either Slack or Notion is off, that side will be silent.
 1. Save / activate the automation.
 2. Click **Test run**.
 3. Wait until it finishes.
-4. Check **Notion** first: one Social Drafts row named `5 stories — …`, Beat `Mix 3+2`, five numbered stories on the page.
-5. Check **Slack** `#social-drafts`: one digest with **five** headlines/briefs and a Notion link.
-6. Reply `approve`, `edit: …`, `skip`, or `posted` on that Slack message. The next run should update the Notion Status.
+4. Check **Notion** first: one Social Drafts row named `5 stories — …`, Beat `Mix 3+2`, five numbered briefs on the page (no LinkedIn/X).
+5. Check **Slack** `#social-drafts`: one digest with **five** headlines/briefs and a Notion link. No reply is required.
 
 If Notion has a row but Slack does not: `@Cursor` is not in the channel, or Send to Slack is aimed at the wrong channel.  
 If Slack has a message but Notion does not: Notion tool is off, or the integration cannot see Social Drafts.
