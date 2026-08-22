@@ -6,17 +6,19 @@ Paste this into the Cursor Automation **Tbilisi 15-min time log**. Use the saved
 
 Every 15 minutes, **10:00–23:00 Tbilisi** (Asia/Tbilisi, UTC+4). Georgia has no DST.
 
-If the schedule timezone is **GMT+4 / Tbilisi**:
+If the schedule timezone is **GMT+4 / Tbilisi** (this is what you want):
 
 ```
 0,15,30,45 10-23 * * *
 ```
 
-If the cron is UTC (no timezone picker):
+If the cron is **UTC** (no timezone picker):
 
 ```
 0,15,30,45 6-19 * * *
 ```
+
+**Do not** use `10-23` on a UTC cron. That fires 14:00–03:00 Tbilisi: overnight runs “Succeed” with no Slack (the prompt stops before 10:00), and there are **no pings all morning** until 14:00 Tbilisi.
 
 Skip 23:15 / 23:30 / 23:45 Tbilisi. Do not run before 10:00 Tbilisi.
 
