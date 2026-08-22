@@ -1,8 +1,8 @@
 # Industry feeds
 
-The News-to-Social agent scrapes these first. Mix is **60% Georgian** / **40% global that affects Georgian markets** — see `.cursor/automations/news-to-social.md`.
+The News-to-Social agent uses these as **search hints**, not a crawl list. Mix is **60% Georgian** / **40% global that affects Georgian markets** — see `.cursor/automations/news-to-social.md`.
 
-Prefer stories from the last 24 hours (48 if the beat is thin). Use Firecrawl search/scrape when available; otherwise fetch the listing page and open 2–4 article URLs.
+Prefer stories from the last 24 hours (48 if the beat is thin). **Do not fetch this whole table.** Two searches + five article URLs is the budget. Firecrawl only if the tool is already connected.
 
 ## 60% — Georgian (`Beat`: Georgian)
 

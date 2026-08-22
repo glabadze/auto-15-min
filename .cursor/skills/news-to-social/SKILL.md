@@ -1,23 +1,21 @@
 ---
 name: news-to-social
-description: Every-two-hours briefing that delivers 5 stories (3 Georgian business/company/top news, 2 global that affect Georgian markets) to Notion and Slack, with paste-ready LinkedIn/X on the Notion page. Use when running News-to-Social or reviewing social drafts.
+description: Cheap every-two-hours briefing: 5 stories (3 Georgian, 2 Global → Georgia) to Notion and Slack. Use when running News-to-Social. Do not spawn subagents.
 ---
 
 # News-to-Social
 
-## When to use
+Follow `.cursor/automations/news-to-social.md`. Token budget is part of the spec.
 
-A scheduled Cursor Automation (every 2 hours, 08:00–22:00 Tbilisi) or a manual "run news-to-social" request.
+## Cheap path
 
-## Steps
+1. Skip-check Notion + Slack (limit 8). If this slot exists, handle review replies and stop.
+2. Two web searches. Fetch only the 5 URLs you will brief.
+3. One Notion page, then one Slack digest. Stop.
+4. ≤ 16 tool calls. No Task/subagents, no git, no extra file reads.
 
-1. Read `brand/guidelines.md` and `sources/industry-feeds.md`.
-2. Follow `.cursor/automations/news-to-social.md` — **5 stories every run**, Notion then Slack.
-3. Scrape a pool; pick **3 Georgian + 2 Global → Georgia**.
-4. Write all five on one Notion page from `references/post-template.md`.
-5. Slack is a 5-item digest (short briefs + links). Full LinkedIn/X stays in Notion.
-6. Do not publish.
+## Output
 
-## Quality
-
-Never send a single-story run. Global items need a Georgia-market sentence. Do not invent a fifth story.
+- 3 Georgian + 2 Global → Georgia (honest n/5 if thin).
+- Briefs 3–5 sentences. LinkedIn 50–90 words. X ≤ 240 characters.
+- Do not publish.

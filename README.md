@@ -4,6 +4,24 @@ Cursor Automations for Giorgi (Tbilisi). Specs live in `.cursor/automations/`.
 
 **News-to-Social is a new automation.** It is not an update to Tbilisi 15-min time log. Create it separately at [cursor.com/automations/new](https://cursor.com/automations/new).
 
+## Token cost (read this)
+
+Each scheduled slot starts a **new cloud agent**. Eight slots/day on GPT-5.6 Sol with a wide scrape is what burned usage.
+
+Keep the 5-story mix. Cut spend by making each run short:
+
+1. Open [News-to-Social.](https://cursor.com/automations/63226223-9dbb-11f1-a7d1-d6b4613131ce).
+2. Re-paste [`.cursor/automations/news-to-social.md`](.cursor/automations/news-to-social.md) into **Agent Instructions** and Save. Git does not update the dashboard.
+3. Change the **model** from GPT-5.6 Sol to **Composer 2.5** (or the cheapest model that still writes a usable brief). This is the largest saving.
+4. Turn **off Open Pull Request**. This job must not open PRs.
+5. Leave Memories on. Do not add extra MCPs.
+
+Per run the prompt now caps: 16 tool calls, 2 searches, 5 article fetches, no subagents, short LinkedIn (50–90 words). Skip-checks must not scrape.
+
+If it is still too expensive, drop the cron to four slots (`0 8,12,16,20 * * *` Tbilisi, or UTC `0 4,8,12,16 * * *`) instead of every two hours.
+
+This long builder chat also consumes tokens. Use Slack `approve` / `edit` / `skip` on drafts; do not keep a cloud agent open to babysit the automation.
+
 ## News-to-Social
 
 Every **2 hours** (08:00–22:00 Tbilisi) scrape → **5 stories to inform you** → Notion page + Slack digest. The agent does not publish.
@@ -27,7 +45,7 @@ Each run:
 3. Write **one** Notion page with all 5 (briefs + LinkedIn/X) **before** Slack.
 4. Post a 5-item digest to `#social-drafts`. Reply `approve`, `edit: …`, `skip`, or `posted`.
 
-After changing the prompt in git, **re-paste** [`.cursor/automations/news-to-social.md`](.cursor/automations/news-to-social.md) into the live automation Agent Instructions and Save. The dashboard does not auto-update from GitHub.
+After changing the prompt in git, **re-paste** [`.cursor/automations/news-to-social.md`](.cursor/automations/news-to-social.md) into the live automation Agent Instructions, set a cheaper model, and Save. The dashboard does not auto-update from GitHub.
 
 ## Step by step: Slack + Notion on every run
 
@@ -57,10 +75,11 @@ This Cloud Agent cannot click Save in the Automations dashboard. Do not open Tbi
 3. Trigger: scheduled, timezone **Asia/Tbilisi**, cron `0 8-22/2 * * *`. If there is no timezone picker, use UTC `0 4-18/2 * * *`.
 4. Repository: `glabadze/auto-15-min` (branch `main` after this PR merges; until then the prompt file is on this branch).
 5. Paste the full prompt from [`.cursor/automations/news-to-social.md`](.cursor/automations/news-to-social.md).
+6. Model: **Composer 2.5** (or cheaper). Do not leave GPT-5.6 Sol on a 2-hour schedule.
 
-### 4. Turn on both tools
+### 4. Tools (keep the list small)
 
-In the automation’s Tools list, enable **all** of these:
+Fewer tools means fewer tokens spent reading schemas.
 
 | Tool | Setting |
 | --- | --- |
@@ -68,7 +87,8 @@ In the automation’s Tools list, enable **all** of these:
 | **Slack** (read) | Needed so it can see private `#social-drafts` and your `approve` / `skip` replies |
 | **Notion** | Needed so it can create the Social Drafts row |
 | Memories | On (mix + dedupe) |
-| Firecrawl | Optional |
+| Open Pull Request | **Off** |
+| Firecrawl | Off unless you already use it |
 
 If either Slack or Notion is off, that side will be silent.
 

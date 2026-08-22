@@ -37,7 +37,7 @@ X is the same idea compressed. One post, not a thread, unless the Slack reply as
 - Cite the canonical URL.
 - Rewrite. Never paste more than a short quoted phrase, and only if it is load-bearing.
 - Prefer primary sources (NBG, company IR, Geostat, ministry, Reuters) over aggregators.
-- Keep each LinkedIn take 80–150 words (five per run). X ≤ 260 characters.
+- Keep each LinkedIn take 50–90 words (five per run). X ≤ 240 characters. Short copy is required so scheduled agents stay cheap.
 - One CTA max, and only if it is a question Giorgi would answer in comments. Default: no CTA.
 - For Global → Georgia posts, include one explicit transmission into Georgia. If you cannot, pick another story.
 
