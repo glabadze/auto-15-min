@@ -10,9 +10,9 @@ Audience: Georgian operators, founders, and people who work with lari, clients, 
 
 ## Promise
 
-Every two hours, turn **one** real story into a thought-leadership take he can post after a 30-second review. Mix: **60% Georgian** (business, companies, or the day’s most important story), **40% global only when it affects Georgian markets**.
+Every two hours, brief him with **5 real stories** (inform first): **3 Georgian** (business, companies, or the day’s most important story) and **2 global only when they affect Georgian markets**. Each story also gets a short paste-ready LinkedIn/X take on the Notion page.
 
-The draft must sound like Giorgi sat with the article, not like a recap bot.
+The briefing must sound like Giorgi sat with the articles, not like a recap bot.
 
 ## Voice
 
@@ -37,7 +37,7 @@ X is the same idea compressed. One post, not a thread, unless the Slack reply as
 - Cite the canonical URL.
 - Rewrite. Never paste more than a short quoted phrase, and only if it is load-bearing.
 - Prefer primary sources (NBG, company IR, Geostat, ministry, Reuters) over aggregators.
-- Keep LinkedIn 120–220 words. X ≤ 260 characters.
+- Keep each LinkedIn take 80–150 words (five per run). X ≤ 260 characters.
 - One CTA max, and only if it is a question Giorgi would answer in comments. Default: no CTA.
 - For Global → Georgia posts, include one explicit transmission into Georgia. If you cannot, pick another story.
 

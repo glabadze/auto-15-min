@@ -1,19 +1,76 @@
-# {working title}
+# 5 stories — YYYY-MM-DD HH:MM
 
 Status: Ready for review  
-Date: YYYY-MM-DD (Tbilisi)  
 Slot: HH:MM  
-Beat: Georgian | Global → Georgia  
-Source: {canonical URL}
+Beat: Mix 3+2  
+Hook: {one line covering all five}
 
-## LinkedIn (paste-ready)
+## 1. {headline} — Georgian
 
-{120–220 words. Short paragraphs. Observation → Georgia-market implication → stance. Source URL on its own last line.}
+**Brief:** {4–8 sentences. What happened, why it matters in Georgia, what to watch.}
 
-## X (paste-ready)
+Source: {url}
 
-{≤ 260 characters. Same idea. No hashtag stack.}
+### LinkedIn (paste-ready)
 
-## Why this story (reviewer only)
+{80–150 words}
 
-{Two sentences. Include mix math: Georgian a/10, Global b/10 → this slot …. Not for publishing.}
+### X (paste-ready)
+
+{≤ 260 characters}
+
+## 2. {headline} — Georgian
+
+**Brief:** …
+
+Source: {url}
+
+### LinkedIn (paste-ready)
+
+…
+
+### X (paste-ready)
+
+…
+
+## 3. {headline} — Georgian
+
+**Brief:** …
+
+Source: {url}
+
+### LinkedIn (paste-ready)
+
+…
+
+### X (paste-ready)
+
+…
+
+## 4. {headline} — Global → Georgia
+
+**Brief:** {must include the Georgia transmission: GEL, energy, ports, neighbor, tourism, banks, EU/IFI.}
+
+Source: {url}
+
+### LinkedIn (paste-ready)
+
+…
+
+### X (paste-ready)
+
+…
+
+## 5. {headline} — Global → Georgia
+
+**Brief:** …
+
+Source: {url}
+
+### LinkedIn (paste-ready)
+
+…
+
+### X (paste-ready)
+
+…

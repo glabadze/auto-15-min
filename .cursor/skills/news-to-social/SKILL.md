@@ -1,6 +1,6 @@
 ---
 name: news-to-social
-description: Every-two-hours pipeline that scrapes 60% Georgian business/company/top news and 40% global stories that affect Georgian markets, rewrites one take through Giorgi's brand guidelines, and files a ready-to-review LinkedIn/X draft in Notion plus Slack. Use when running News-to-Social, drafting from a URL, or reviewing social drafts.
+description: Every-two-hours briefing that delivers 5 stories (3 Georgian business/company/top news, 2 global that affect Georgian markets) to Notion and Slack, with paste-ready LinkedIn/X on the Notion page. Use when running News-to-Social or reviewing social drafts.
 ---
 
 # News-to-Social
@@ -12,13 +12,12 @@ A scheduled Cursor Automation (every 2 hours, 08:00–22:00 Tbilisi) or a manual
 ## Steps
 
 1. Read `brand/guidelines.md` and `sources/industry-feeds.md`.
-2. Follow `.cursor/automations/news-to-social.md` for IDs, skip rules, **60/40 mix**, and Slack/Notion order.
-3. Decide Beat from the last 10 non-skipped drafts (target 60% `Georgian`, 40% `Global → Georgia`).
-4. Scrape that beat with Firecrawl if connected; else search + fetch.
-5. Write LinkedIn + X from `references/post-template.md`.
-6. Create the Notion Social Drafts row **before** Slack (include Beat + Slot).
-7. Post once to `#social-drafts`. Do not publish.
+2. Follow `.cursor/automations/news-to-social.md` — **5 stories every run**, Notion then Slack.
+3. Scrape a pool; pick **3 Georgian + 2 Global → Georgia**.
+4. Write all five on one Notion page from `references/post-template.md`.
+5. Slack is a 5-item digest (short briefs + links). Full LinkedIn/X stays in Notion.
+6. Do not publish.
 
 ## Quality
 
-If the take could apply to any country by swapping the proper nouns, rewrite or skip. Global posts need a Georgia-market sentence.
+Never send a single-story run. Global items need a Georgia-market sentence. Do not invent a fifth story.

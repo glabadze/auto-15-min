@@ -6,12 +6,12 @@ Cursor Automations for Giorgi (Tbilisi). Specs live in `.cursor/automations/`.
 
 ## News-to-Social
 
-Every **2 hours** (08:00–22:00 Tbilisi) scrape → brand rewrite → **ready-to-review** LinkedIn/X draft. The agent does not publish.
+Every **2 hours** (08:00–22:00 Tbilisi) scrape → **5 stories to inform you** → Notion page + Slack digest. The agent does not publish.
 
-Mix of the last 10 posts:
+Each run (60/40 of five):
 
-- **60% Georgian** — business, company, or the most important national story
-- **40% global** — only if it affects Georgian markets (GEL, energy, neighbors, Middle Corridor, EU/IFIs, listed Georgian names)
+- **3 Georgian** — business, company, or the most important national story
+- **2 global** — only if it affects Georgian markets (GEL, energy, neighbors, Middle Corridor, EU/IFIs, listed Georgian names)
 
 - **When:** `0 8-22/2 * * *` in Asia/Tbilisi, or UTC `0 4-18/2 * * *`
 - **Slack (private):** `#social-drafts` (`C0BSSLHK872`)
@@ -22,11 +22,12 @@ Mix of the last 10 posts:
 
 Each run:
 
-1. Skip if this 2-hour slot already has a draft.
-2. Pick Beat so the last 10 stay near 60/40.
-3. Scrape that beat (Firecrawl if connected; otherwise search + fetch).
-4. Write one Notion row (`Ready for review`, Beat + Slot) **before** Slack.
-5. Post the paste-ready copy to `#social-drafts`. Reply `approve`, `edit: …`, `skip`, or `posted`.
+1. Skip if this 2-hour slot already has a briefing.
+2. Scrape a pool; pick **3 Georgian + 2 Global → Georgia**.
+3. Write **one** Notion page with all 5 (briefs + LinkedIn/X) **before** Slack.
+4. Post a 5-item digest to `#social-drafts`. Reply `approve`, `edit: …`, `skip`, or `posted`.
+
+After changing the prompt in git, **re-paste** [`.cursor/automations/news-to-social.md`](.cursor/automations/news-to-social.md) into the live automation Agent Instructions and Save. The dashboard does not auto-update from GitHub.
 
 ## Step by step: Slack + Notion on every run
 
@@ -76,8 +77,8 @@ If either Slack or Notion is off, that side will be silent.
 1. Save / activate the automation.
 2. Click **Test run**.
 3. Wait until it finishes.
-4. Check **Notion** first: a new Social Drafts row, Status `Ready for review`, Beat + Slot filled, LinkedIn + X on the page.
-5. Check **Slack** `#social-drafts`: one top-level message with the same copy and a Notion link.
+4. Check **Notion** first: one Social Drafts row named `5 stories — …`, Beat `Mix 3+2`, five numbered stories on the page.
+5. Check **Slack** `#social-drafts`: one digest with **five** headlines/briefs and a Notion link.
 6. Reply `approve`, `edit: …`, `skip`, or `posted` on that Slack message. The next run should update the Notion Status.
 
 If Notion has a row but Slack does not: `@Cursor` is not in the channel, or Send to Slack is aimed at the wrong channel.  
